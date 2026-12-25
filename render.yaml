@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: divine-ai-studio
+    runtime: docker
+    plan: starter
+    autoDeploy: true
+    envVars:
+      - key: PORT
+        value: "7861"
+      - key: HOST
+        value: "0.0.0.0"
+      - key: HEADLESS
+        value: "1"
