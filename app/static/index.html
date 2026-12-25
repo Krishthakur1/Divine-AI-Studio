@@ -1,0 +1,1153 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Divine AI Studio — Golden AI Video Production</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            headline: ['"Cormorant Garamond"', '"Red Hat Display"', 'serif'],
+            body: ['"Commissioner"', 'sans-serif'],
+            mono: ['"Reddit Mono"', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Red+Hat+Display:wght@600;700;800&family=Commissioner:wght@400;500;600;700&family=Reddit+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="/static/studio.css">
+</head>
+<body>
+
+  <!-- =======================================================================
+       FRONT PAGE: DIVINE DEVI WELCOME EXPERIENCE
+       ======================================================================= -->
+  <section id="devi-landing" class="devi-landing" aria-label="Welcome to Divine AI Studio">
+    <div id="devi-particles" class="devi-particles" aria-hidden="true"></div>
+    <div class="devi-card">
+      <!-- Left: Welcome Copy & Interactions -->
+      <div class="flex flex-col gap-5">
+        <div class="inline-flex items-center gap-2 self-start px-3.5 py-1.5 rounded-full font-mono-num text-[11px] tracking-widest uppercase" style="background: rgba(244,197,66,0.12); border: 1px solid rgba(244,197,66,0.34); color: #FFD76A;">
+          <span class="material-symbols-outlined text-[15px]">auto_awesome</span>
+          <span>Divine Golden AI Video Studio</span>
+        </div>
+
+        <div>
+          <h1 class="font-headline text-[44px] sm:text-[54px] font-bold leading-[1.06] tracking-tight" style="color: #FFF9EC;">
+            Welcome to <span style="color: #F4C542;">Divine AI Studio</span>
+          </h1>
+          <p class="font-ui-title text-[18px] font-semibold tracking-wide mt-2" style="color: #FFD76A;">
+            Create. Animate. Inspire.
+          </p>
+        </div>
+
+        <div class="p-4 rounded-2xl space-y-1.5" style="background: rgba(244,197,66,0.07); border: 1px solid rgba(244,197,66,0.22);">
+          <p class="text-[16px] font-medium" style="color: #FFF9EC;">
+            “Namaste! Welcome to your creative universe.”
+          </p>
+          <p class="text-[13.5px]" style="color: #BFB299;">
+            Turn your imagination into extraordinary videos — from spiritual Devi narrations and Hindi/Hinglish Reels to AI voiceovers and timeline edits.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap gap-3 pt-1">
+          <button type="button" id="landing-enter-btn" class="btn-primary !px-6 !py-3 text-[14px]">
+            <span class="material-symbols-outlined text-[19px]">login</span>
+            <span>Enter Studio</span>
+          </button>
+          <button type="button" id="landing-new-project-btn" class="btn-secondary !px-5 !py-3" style="background: rgba(255,255,255,0.06); color: #FFF9EC; border-color: rgba(244,197,66,0.32);">
+            <span class="material-symbols-outlined text-[19px]" style="color: #F4C542;">add_circle</span>
+            <span>Create New Project</span>
+          </button>
+          <button type="button" id="landing-explore-btn" class="btn-secondary !px-4 !py-3" style="background: rgba(255,255,255,0.04); color: #F7F1E3;">
+            <span class="material-symbols-outlined text-[18px]" style="color: #FFD76A;">explore</span>
+            <span>Explore AI Tools</span>
+          </button>
+          <button type="button" id="landing-recent-btn" class="btn-secondary !px-4 !py-3" style="background: rgba(255,255,255,0.04); color: #F7F1E3;">
+            <span class="material-symbols-outlined text-[18px]" style="color: #FFD76A;">history</span>
+            <span>Recent Projects</span>
+          </button>
+        </div>
+
+        <!-- Live Recent Projects Strip on Landing -->
+        <div id="landing-recent-strip" class="pt-2 border-t" style="border-color: rgba(244,197,66,0.16);">
+          <div class="text-[11px] font-mono-num uppercase tracking-wider mb-2" style="color: #BFB299;">Recent Studio Projects</div>
+          <div id="landing-projects-list" class="flex flex-wrap gap-2 text-[12px]" style="color: #BFB299;">
+            Loading projects...
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Consistent Devi Character Asset -->
+      <div class="flex flex-col items-center">
+        <div class="devi-portrait-frame w-full max-w-[330px]">
+          <div class="devi-portrait-aura" aria-hidden="true"></div>
+          <img
+            id="landing-devi-img"
+            src="/assets/avatars/devi/head_happy.png"
+            alt="Devi — Spiritual AI Studio Guide"
+            class="w-full h-full object-cover relative z-10"
+            onerror="this.style.display='none'; document.getElementById('devi-fallback').classList.remove('hidden');"
+          >
+          <div id="devi-fallback" class="hidden w-full h-full flex flex-col items-center justify-center p-6 text-center gap-3">
+            <span class="material-symbols-outlined text-[64px]" style="color: #F4C542;">temple_hindu</span>
+            <div class="font-headline text-[24px] font-bold" style="color: #FFD76A;">Devi</div>
+            <div class="text-[12px]" style="color: #BFB299;">Spiritual AI Guide</div>
+          </div>
+          <div class="absolute bottom-3 left-3 right-3 z-20 px-3.5 py-2 rounded-xl flex items-center justify-between" style="background: rgba(21,19,15,0.82); backdrop-filter: blur(10px); border: 1px solid rgba(244,197,66,0.3);">
+            <div>
+              <div class="font-headline text-[16px] font-bold leading-none" style="color: #FFD76A;">Devi</div>
+              <div class="text-[10.5px] font-mono-num mt-0.5" style="color: #BFB299;">Spiritual Creative Guide</div>
+            </div>
+            <span class="w-2.5 h-2.5 rounded-full" style="background: #34D399;" title="Ready"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =======================================================================
+       MAIN WORKSPACE SHELL
+       ======================================================================= -->
+  <div class="studio-shell">
+    <!-- Sidebar Navigation -->
+    <aside id="studio-sidebar" class="studio-sidebar">
+      <div class="flex flex-col gap-2 overflow-y-auto pr-1">
+        <!-- Brand -->
+        <div class="flex items-center justify-between px-2 pb-2 border-b" style="border-color: var(--outline-variant);">
+          <button type="button" id="brand-home-btn" class="flex items-center gap-2.5 text-left bg-transparent border-0 cursor-pointer p-0">
+            <div class="w-9 h-9 rounded-[10px] flex items-center justify-center shrink-0" style="background: linear-gradient(135deg,#F4C542,#E9A928); color:#15130F;">
+              <span class="material-symbols-outlined text-[21px] font-bold">auto_awesome</span>
+            </div>
+            <div class="flex flex-col">
+              <span class="font-headline text-[18px] font-bold leading-tight" style="color: var(--gold-primary);">DIVINE AI</span>
+              <span class="font-mono-num text-[9.5px] tracking-widest uppercase" style="color: var(--text-muted);">Golden Video Studio</span>
+            </div>
+          </button>
+          <button type="button" id="close-mobile-nav" class="lg:hidden btn-secondary !p-1.5" aria-label="Close navigation">
+            <span class="material-symbols-outlined text-[18px]">close</span>
+          </button>
+        </div>
+
+        <nav aria-label="Studio Navigation" class="flex flex-col gap-0.5">
+          <div class="nav-section-label">Overview</div>
+          <button type="button" class="nav-item active" data-view="dashboard">
+            <span class="material-symbols-outlined text-[18px]">dashboard</span><span>Dashboard</span>
+          </button>
+
+          <div class="nav-section-label">AI Creation</div>
+          <button type="button" class="nav-item" data-view="generator">
+            <span class="material-symbols-outlined text-[18px]">movie_filter</span><span>AI Video Generator</span>
+          </button>
+          <button type="button" class="nav-item" data-view="spiritual">
+            <span class="material-symbols-outlined text-[18px]">temple_hindu</span><span>Spiritual Character Studio</span>
+          </button>
+          <button type="button" class="nav-item" data-view="avatar">
+            <span class="material-symbols-outlined text-[18px]">face_retouching_natural</span><span>AI Avatar Studio</span>
+          </button>
+          <button type="button" class="nav-item" data-view="voice">
+            <span class="material-symbols-outlined text-[18px]">graphic_eq</span><span>AI Voice Studio</span>
+          </button>
+          <button type="button" class="nav-item" data-view="t2v">
+            <span class="material-symbols-outlined text-[18px]">text_fields</span><span>Text-to-Video</span>
+          </button>
+          <button type="button" class="nav-item" data-view="i2v">
+            <span class="material-symbols-outlined text-[18px]">image</span><span>Image-to-Video</span>
+          </button>
+          <button type="button" class="nav-item" data-view="a2v">
+            <span class="material-symbols-outlined text-[18px]">audiotrack</span><span>Audio-to-Video</span>
+          </button>
+
+          <div class="nav-section-label">Editing &amp; Assets</div>
+          <button type="button" class="nav-item" data-view="editor">
+            <span class="material-symbols-outlined text-[18px]">movie_edit</span><span>Video Editor</span>
+          </button>
+          <button type="button" class="nav-item" data-view="transcription">
+            <span class="material-symbols-outlined text-[18px]">subtitles</span><span>Captions &amp; Subtitles</span>
+          </button>
+          <button type="button" class="nav-item" data-view="broll">
+            <span class="material-symbols-outlined text-[18px]">perm_media</span><span>Assets Library</span>
+          </button>
+
+          <div class="nav-section-label">Render &amp; System</div>
+          <button type="button" class="nav-item" data-view="queue">
+            <span class="material-symbols-outlined text-[18px]">queue_play_next</span><span>Render Queue</span>
+          </button>
+          <button type="button" class="nav-item" data-view="export">
+            <span class="material-symbols-outlined text-[18px]">ios_share</span><span>Export History</span>
+          </button>
+          <button type="button" class="nav-item" data-view="settings">
+            <span class="material-symbols-outlined text-[18px]">settings</span><span>Settings</span>
+          </button>
+        </nav>
+      </div>
+
+      <!-- GPU Telemetry Footer -->
+      <div class="rounded-xl p-3 mt-3 flex flex-col gap-1.5" style="background: var(--surface-mid); border: 1px solid var(--outline-variant);">
+        <div class="flex items-center justify-between">
+          <span class="text-[10px] font-semibold tracking-wider uppercase" style="color: var(--text-muted);">Local GPU Engine</span>
+          <span id="gpu-dot" class="w-2 h-2 rounded-full" style="background: var(--success);"></span>
+        </div>
+        <div class="flex items-center justify-between font-mono-num text-[11.5px]">
+          <span id="gpu-name" class="truncate max-w-[130px]">Detecting...</span>
+          <span id="gpu-vram" style="color: var(--gold-primary);">--</span>
+        </div>
+        <div class="w-full h-1.5 rounded-full overflow-hidden" style="background: var(--surface-highest);">
+          <div id="gpu-bar" class="h-full rounded-full transition-all duration-300" style="width: 15%; background: var(--gold-primary);"></div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Column -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Top Navigation Bar -->
+      <header class="studio-header">
+        <div class="flex items-center gap-3 min-w-0">
+          <button type="button" id="mobile-nav-btn" class="lg:hidden btn-secondary !p-2" aria-label="Open navigation">
+            <span class="material-symbols-outlined text-[20px]">menu</span>
+          </button>
+          <h2 id="header-title" class="font-headline text-[24px] font-bold truncate">Dashboard</h2>
+          <button type="button" id="current-project-pill" class="hidden md:inline-flex items-center gap-1.5 px-3 py-1 rounded-full font-mono-num text-[11px] cursor-pointer" style="background: var(--surface-mid); border: 1px solid var(--outline-variant); color: var(--gold-primary);" title="Click to save current project">
+            <span class="material-symbols-outlined text-[14px]">folder_open</span>
+            <span id="current-project-name">No Project Selected</span>
+          </button>
+        </div>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <div class="hidden xl:block relative w-48">
+            <input type="search" id="quick-search" placeholder="Jump to tool..." class="studio-input !py-1.5 !pl-8 !text-[12px]">
+            <span class="material-symbols-outlined text-[15px] absolute left-2.5 top-2" style="color: var(--text-muted);">search</span>
+          </div>
+          <button type="button" id="render-status-pill" class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full font-mono-num text-[11px] cursor-pointer" style="background: var(--surface-mid); border: 1px solid var(--outline-variant); color: var(--text-muted);" data-goto="queue">
+            <span class="w-1.5 h-1.5 rounded-full" id="render-status-dot" style="background: var(--success);"></span>
+            <span id="render-status-text">Queue Idle</span>
+          </button>
+          <button type="button" id="theme-toggle" class="btn-secondary !py-1.5 !px-3" aria-label="Toggle dark golden and light champagne theme">
+            <span class="material-symbols-outlined text-[17px]" id="theme-icon">light_mode</span>
+            <span id="theme-label">Champagne</span>
+          </button>
+          <button type="button" class="btn-secondary !p-2" data-goto="settings" aria-label="Settings">
+            <span class="material-symbols-outlined text-[18px]">settings</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Views Container -->
+      <main class="p-6 max-w-7xl w-full mx-auto flex-1">
+
+        <!-- 1. DASHBOARD -->
+        <section id="view-dashboard" class="view-section active space-y-6">
+          <div class="studio-hero grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+            <div class="md:col-span-3 flex justify-center">
+              <div class="relative w-36 h-48 rounded-2xl overflow-hidden border" style="border-color: var(--outline);">
+                <img src="/assets/avatars/devi/head_happy.png" alt="Devi" class="w-full h-full object-cover" onerror="this.src='/assets/avatars/aria_cyber/head_happy.png'">
+              </div>
+            </div>
+            <div class="md:col-span-9 space-y-3">
+              <div class="font-mono-num text-[11px] uppercase tracking-widest" style="color: var(--gold-primary);">Divine AI Studio · Local Production Suite</div>
+              <h3 class="font-headline text-[32px] font-bold leading-tight">Namaste! Ready to craft your next video?</h3>
+              <p class="text-[13.5px] max-w-2xl" style="color: var(--text-muted);">
+                Create spiritual Devi talking reels, Hindi/Hinglish voiceovers, image-to-video motion, and multi-format 1080×1920 or 1920×1080 exports — powered by your local GPU, FFmpeg, Faster-Whisper, Rhubarb, RVC, and Remotion.
+              </p>
+              <div class="flex flex-wrap gap-3 pt-1">
+                <button type="button" id="dash-new-project-btn" class="btn-primary">
+                  <span class="material-symbols-outlined text-[18px]">add_circle</span>
+                  <span>Create New Project</span>
+                </button>
+                <button type="button" class="btn-secondary" data-goto="spiritual">
+                  <span class="material-symbols-outlined text-[18px]" style="color: var(--gold-primary);">temple_hindu</span>
+                  <span>Spiritual Character Studio</span>
+                </button>
+                <button type="button" class="btn-secondary" data-goto="generator">
+                  <span class="material-symbols-outlined text-[18px]">movie_filter</span>
+                  <span>AI Video Generator</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- AI Tools Shortcuts -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="studio-card studio-card-interactive" data-goto="spiritual">
+              <div class="flex justify-between items-center mb-2">
+                <span class="material-symbols-outlined text-[24px]" style="color: var(--gold-primary);">temple_hindu</span>
+                <span class="font-mono-num text-[10.5px]" style="color: var(--gold-primary);">FLAGSHIP</span>
+              </div>
+              <h4 class="font-ui-title font-bold text-[15px]">Spiritual Character Studio</h4>
+              <p class="text-[12px] mt-1" style="color: var(--text-muted);">Devi character + calm female voice + Hindi/Hinglish lip-sync reel.</p>
+            </div>
+            <div class="studio-card studio-card-interactive" data-goto="t2v">
+              <div class="flex justify-between items-center mb-2">
+                <span class="material-symbols-outlined text-[24px]" style="color: var(--gold-primary);">text_fields</span>
+                <span class="font-mono-num text-[10.5px]" style="color: var(--text-muted);">LOCAL AI</span>
+              </div>
+              <h4 class="font-ui-title font-bold text-[15px]">Text-to-Video</h4>
+              <p class="text-[12px] mt-1" style="color: var(--text-muted);">Turn Hindi/Hinglish scripts into narrated spiritual videos.</p>
+            </div>
+            <div class="studio-card studio-card-interactive" data-goto="i2v">
+              <div class="flex justify-between items-center mb-2">
+                <span class="material-symbols-outlined text-[24px]" style="color: var(--gold-primary);">image</span>
+                <span class="font-mono-num text-[10.5px]" style="color: var(--text-muted);">FFMPEG</span>
+              </div>
+              <h4 class="font-ui-title font-bold text-[15px]">Image-to-Video</h4>
+              <p class="text-[12px] mt-1" style="color: var(--text-muted);">Animate portraits or temple art with cinematic camera motion.</p>
+            </div>
+            <div class="studio-card studio-card-interactive" data-goto="editor">
+              <div class="flex justify-between items-center mb-2">
+                <span class="material-symbols-outlined text-[24px]" style="color: var(--gold-primary);">movie_edit</span>
+                <span class="font-mono-num text-[10.5px]" style="color: var(--text-muted);">TIMELINE</span>
+              </div>
+              <h4 class="font-ui-title font-bold text-[15px]">Video Editor</h4>
+              <p class="text-[12px] mt-1" style="color: var(--text-muted);">Trim, split, adjust color, and preview 9:16 safe zones.</p>
+            </div>
+          </div>
+
+          <!-- Real Data Row: Recent Projects, Active Render Jobs & System Status -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <div class="lg:col-span-5 studio-card space-y-3">
+              <div class="flex items-center justify-between">
+                <h4 class="font-headline text-[20px] font-bold">Recent Projects</h4>
+                <button type="button" id="dash-refresh-projects" class="btn-secondary !py-1 !px-2.5 text-[11px]">Refresh</button>
+              </div>
+              <div id="dashboard-projects-list" class="space-y-2 max-h-64 overflow-y-auto">
+                <p class="text-[12.5px]" style="color: var(--text-muted);">Loading projects...</p>
+              </div>
+            </div>
+
+            <div class="lg:col-span-4 studio-card space-y-3">
+              <div class="flex items-center justify-between">
+                <h4 class="font-headline text-[20px] font-bold">Recent Exports</h4>
+                <button type="button" class="btn-secondary !py-1 !px-2.5 text-[11px]" data-goto="export">All Exports</button>
+              </div>
+              <div id="dashboard-exports-grid" class="space-y-2 max-h-64 overflow-y-auto">
+                <p class="text-[12.5px]" style="color: var(--text-muted);">Loading exports...</p>
+              </div>
+            </div>
+
+            <div class="lg:col-span-3 studio-card flex flex-col justify-between gap-4">
+              <div class="space-y-2.5">
+                <h4 class="font-headline text-[20px] font-bold">System Status</h4>
+                <div class="text-[12.5px] space-y-2">
+                  <div class="flex justify-between border-b pb-1.5" style="border-color: var(--outline-variant);">
+                    <span style="color: var(--text-muted);">GPU</span>
+                    <span id="dash-gpu" class="font-mono-num text-right">--</span>
+                  </div>
+                  <div class="flex justify-between border-b pb-1.5" style="border-color: var(--outline-variant);">
+                    <span style="color: var(--text-muted);">Storage</span>
+                    <span id="dash-disk" class="font-mono-num text-right">--</span>
+                  </div>
+                  <div class="flex justify-between border-b pb-1.5" style="border-color: var(--outline-variant);">
+                    <span style="color: var(--text-muted);">NVENC</span>
+                    <span id="dash-nvenc" class="font-mono-num text-right">--</span>
+                  </div>
+                  <div class="flex justify-between">
+                    <span style="color: var(--text-muted);">Active Jobs</span>
+                    <span id="dash-active-jobs" class="font-mono-num text-right">0</span>
+                  </div>
+                </div>
+              </div>
+              <button type="button" class="btn-secondary w-full" data-goto="settings">Full Diagnostics &rarr;</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. AI VIDEO GENERATOR HUB -->
+        <section id="view-generator" class="view-section space-y-5">
+          <div class="studio-card space-y-4">
+            <h2 class="font-headline text-[26px] font-bold">AI Video Generator</h2>
+            <p class="text-[13px]" style="color: var(--text-muted);">Choose a real generation workflow powered by local FFmpeg, Remotion, Faster-Whisper, Edge-TTS, RVC, or configured cloud providers.</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-2">
+              <div class="studio-card studio-card-interactive" data-goto="t2v">
+                <span class="material-symbols-outlined text-[28px] mb-2" style="color: var(--gold-primary);">text_fields</span>
+                <h3 class="font-ui-title font-bold text-[15px]">Text-to-Video</h3>
+                <p class="text-[12px] mt-1" style="color: var(--text-muted);">Script &rarr; Devi Voice + Animated Frame MP4.</p>
+              </div>
+              <div class="studio-card studio-card-interactive" data-goto="i2v">
+                <span class="material-symbols-outlined text-[28px] mb-2" style="color: var(--gold-primary);">image</span>
+                <h3 class="font-ui-title font-bold text-[15px]">Image-to-Video</h3>
+                <p class="text-[12px] mt-1" style="color: var(--text-muted);">Still image &rarr; smooth zoom/pan MP4.</p>
+              </div>
+              <div class="studio-card studio-card-interactive" data-goto="a2v">
+                <span class="material-symbols-outlined text-[28px] mb-2" style="color: var(--gold-primary);">audiotrack</span>
+                <h3 class="font-ui-title font-bold text-[15px]">Audio-to-Video</h3>
+                <p class="text-[12px] mt-1" style="color: var(--text-muted);">Voice note &rarr; B-roll + captions + ducked music.</p>
+              </div>
+              <div class="studio-card studio-card-interactive" data-goto="spiritual">
+                <span class="material-symbols-outlined text-[28px] mb-2" style="color: var(--gold-primary);">temple_hindu</span>
+                <h3 class="font-ui-title font-bold text-[15px]">Spiritual Character</h3>
+                <p class="text-[12px] mt-1" style="color: var(--text-muted);">Talking Devi anime character + lip-sync.</p>
+              </div>
+            </div>
+            <div class="pt-3 border-t" style="border-color: var(--outline-variant);">
+              <div class="font-ui-title font-bold text-[14px] mb-2">Provider Engine Status</div>
+              <div id="providers-status-list" class="grid grid-cols-1 md:grid-cols-2 gap-3 text-[12.5px]"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. SPIRITUAL CHARACTER STUDIO -->
+        <section id="view-spiritual" class="view-section space-y-5">
+          <div class="studio-card space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h2 class="font-headline text-[26px] font-bold">Spiritual Character Studio (Devi)</h2>
+                <p class="text-[13px]" style="color: var(--text-muted);">End-to-end Hindi/Hinglish spiritual reel pipeline: Character &rarr; Calm Female Voice &rarr; Lip-Sync &rarr; Subtitles &rarr; 1080×1920 Render.</p>
+              </div>
+              <span class="font-mono-num text-[11px] px-3 py-1 rounded-full" style="background: rgba(244,197,66,0.14); border: 1px solid var(--outline); color: var(--gold-primary);">DEVI PIPELINE</span>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+              <div class="lg:col-span-4 space-y-3">
+                <div class="p-3 rounded-2xl text-center" style="background: var(--surface-mid); border: 1px solid var(--outline-variant);">
+                  <img src="/assets/avatars/devi/head_neutral.png" alt="Devi Character" class="w-44 h-64 mx-auto object-cover rounded-xl border" style="border-color: var(--outline);" onerror="this.src='/assets/avatars/aria_cyber/head_neutral.png'">
+                  <div class="font-headline text-[18px] font-bold mt-2">Devi (Full-Frame 9:16)</div>
+                  <div class="text-[11.5px]" style="color: var(--text-muted);">Local 2D Layered Lip-Sync (Rhubarb + Remotion) · No flicker</div>
+                </div>
+                <div class="p-3 rounded-xl text-[12px]" style="background: var(--bg); border: 1px solid var(--outline-variant); color: var(--text-muted);">
+                  <strong>Honest Engine Note:</strong> Local 2D layered sprites provide reliable, fast Hindi/Hinglish lip-sync on your GTX 1650 (4 GB VRAM). For photorealistic portrait deformation, use the Colab SadTalker notebook and upload the `.mp4` in AI Avatar Studio.
+                </div>
+              </div>
+
+              <div class="lg:col-span-8 space-y-4">
+                <div class="p-4 rounded-xl space-y-3" style="background: var(--surface-mid); border: 1px solid var(--outline-variant);">
+                  <div class="font-ui-title font-bold text-[14px]">Step 1–2: Spiritual Voice Source (TTS or Recorded/RVC)</div>
+                  <textarea id="sp-tts-text" rows="3" class="studio-textarea" placeholder="नमस्ते, आज अपने मन को शांत रखें और भीतर की रोशनी को महसूस करें..."></textarea>
+                  <div class="flex flex-wrap items-center gap-3">
+                    <select id="sp-tts-preset" class="studio-select !w-auto">
+                      <option value="devi" selected>Devi — Calm Female (hi-IN-SwaraNeural)</option>
+                      <option value="sage">Sage — Deep Male (hi-IN-MadhurNeural)</option>
+                    </select>
+                    <button type="button" id="btn-sp-gen-voice" class="btn-primary">
+                      <span class="material-symbols-outlined text-[18px]">record_voice_over</span>
+                      <span>Generate Calm Voice</span>
+                    </button>
+                    <button type="button" class="btn-secondary" data-goto="voice">Or Use RVC / Mic in Voice Studio</button>
+                  </div>
+                  <audio id="sp-voice-player" controls class="w-full h-9 hidden"></audio>
+                </div>
+
+                <div class="p-4 rounded-xl space-y-3" style="background: var(--surface-mid); border: 1px solid var(--outline-variant);">
+                  <div class="font-ui-title font-bold text-[14px]">Step 3–4: Hook Title, Subtitles &amp; Render</div>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <input type="text" id="sp-hook-title" placeholder="Hook Title (e.g. मन की शांति का रहस्य)" class="studio-input">
+                    <input type="text" id="sp-output-name" value="devi_spiritual_reel" class="studio-input font-mono-num">
+                  </div>
+                  <div class="flex flex-wrap gap-3">
+                    <button type="button" id="btn-sp-transcribe" class="btn-secondary" disabled>
+                      <span class="material-symbols-outlined text-[18px]">subtitles</span>
+                      <span>Auto-Generate Hindi/Hinglish Captions</span>
+                    </button>
+                    <button type="button" id="btn-sp-render" class="btn-primary" disabled>
+                      <span class="material-symbols-outlined text-[18px]">rocket_launch</span>
+                      <span>Render 1080×1920 Devi Reel</span>
+                    </button>
+                  </div>
+                  <div id="sp-status-msg" class="text-[12.5px]" style="color: var(--text-muted);">Generate or load a voice to enable captioning and rendering.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. TEXT-TO-VIDEO -->
+        <section id="view-t2v" class="view-section space-y-5">
+          <div class="studio-card space-y-4">
+            <h2 class="font-headline text-[24px] font-bold">Text-to-Video</h2>
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+              <div class="lg:col-span-7 space-y-3">
+                <label class="block text-[12px] font-semibold">Script / Prompt (Hindi, Hinglish, or English)</label>
+                <textarea id="t2v-prompt" rows="5" class="studio-textarea" placeholder="Enter narration or spiritual quote..."></textarea>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                  <div>
+                    <label class="block text-[11.5px] font-semibold mb-1">Provider</label>
+                    <select id="t2v-provider" class="studio-select">
+                      <option value="local_devi_narrator" selected>Local Devi Narrator (Ready)</option>
+                      <option value="cloud_runway">Runway Gen-3 (Needs API Key)</option>
+                      <option value="cloud_kling">Kling AI (Needs API Key)</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="block text-[11.5px] font-semibold mb-1">Voice Preset</label>
+                    <select id="t2v-preset" class="studio-select">
+                      <option value="devi" selected>Devi (Calm Female)</option>
+                      <option value="sage">Sage (Deep Male)</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="block text-[11.5px] font-semibold mb-1">Aspect Ratio / Format</label>
+                    <select id="t2v-format" class="studio-select">
+                      <option value="instagram_reels" selected>9:16 Reels (1080×1920)</option>
+                      <option value="youtube_landscape">16:9 Landscape (1920×1080)</option>
+                      <option value="square">1:1 Square (1080×1080)</option>
+                    </select>
+                  </div>
+                </div>
+                <button type="button" id="btn-t2v-generate" class="btn-primary">
+                  <span class="material-symbols-outlined text-[18px]">auto_awesome</span>
+                  <span>Generate Video</span>
+                </button>
+                <div id="t2v-status" class="text-[12.5px]" style="color: var(--text-muted);"></div>
+              </div>
+              <div class="lg:col-span-5 space-y-3">
+                <video id="t2v-preview" controls class="w-full max-h-80 rounded-xl bg-black hidden"></video>
+                <a id="t2v-download" href="#" download="t2v_video.mp4" class="btn-secondary hidden w-full">Download MP4</a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. IMAGE-TO-VIDEO -->
+        <section id="view-i2v" class="view-section space-y-5">
+          <div class="studio-card space-y-4">
+            <h2 class="font-headline text-[24px] font-bold">Image-to-Video</h2>
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+              <div class="lg:col-span-7 space-y-3">
+                <div>
+                  <label class="block text-[12px] font-semibold mb-1">Source Image (.png / .jpg / .webp)</label>
+                  <input type="file" id="i2v-file" accept=".png,.jpg,.jpeg,.webp" class="studio-input">
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                  <div>
+                    <label class="block text-[11.5px] font-semibold mb-1">Motion Style</label>
+                    <select id="i2v-motion" class="studio-select">
+                      <option value="zoom_in" selected>Cinematic Zoom In</option>
+                      <option value="zoom_out">Cinematic Zoom Out</option>
+                      <option value="pan_right">Smooth Pan Right</option>
+                      <option value="pan_left">Smooth Pan Left</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="block text-[11.5px] font-semibold mb-1">Duration (sec)</label>
+                    <input type="number" id="i2v-duration" value="5" min="2" max="20" class="studio-input font-mono-num">
+                  </div>
+                  <div>
+                    <label class="block text-[11.5px] font-semibold mb-1">Format</label>
+                    <select id="i2v-format" class="studio-select">
+                      <option value="instagram_reels" selected>9:16 (1080×1920)</option>
+                      <option value="youtube_landscape">16:9 (1920×1080)</option>
+                      <option value="square">1:1 (1080×1080)</option>
+                    </select>
+                  </div>
+                </div>
+                <button type="button" id="btn-i2v-generate" class="btn-primary">
+                  <span class="material-symbols-outlined text-[18px]">animation</span>
+                  <span>Animate Image</span>
+                </button>
+                <div id="i2v-status" class="text-[12.5px]" style="color: var(--text-muted);"></div>
+              </div>
+              <div class="lg:col-span-5 space-y-3">
+                <video id="i2v-preview" controls class="w-full max-h-80 rounded-xl bg-black hidden"></video>
+                <a id="i2v-download" href="#" download="i2v_video.mp4" class="btn-secondary hidden w-full">Download MP4</a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 6. AUDIO-TO-VIDEO -->
+        <section id="view-a2v" class="view-section space-y-5">
+          <div class="studio-card space-y-4">
+            <h2 class="font-headline text-[24px] font-bold">Audio-to-Video Pipeline</h2>
+            <p class="text-[13px]" style="color: var(--text-muted);">Upload any voice note, automatically trim silence + transcribe Hindi/Hinglish captions, then combine with Devi / B-roll in Export Studio.</p>
+            <div class="flex flex-wrap gap-3">
+              <button type="button" class="btn-primary" data-goto="editor">Open Audio &amp; Silence Trimmer in Editor &rarr;</button>
+              <button type="button" class="btn-secondary" data-goto="voice">Open AI Voice Studio &rarr;</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 7. AI VOICE STUDIO (RVC + Mic + Spiritual TTS) -->
+        <section id="view-voice" class="view-section space-y-5">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <div class="lg:col-span-7 studio-card space-y-4">
+              <div class="flex items-center justify-between">
+                <h2 class="font-headline text-[22px] font-bold">AI Voice Conversion (RVC v2)</h2>
+                <span id="voice-engine-badge" class="font-mono-num text-[11px] px-2.5 py-1 rounded-full" style="background: var(--surface-mid); color: var(--gold-primary);">Checking RVC...</span>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-[12px] font-semibold mb-1">Voice Model</label>
+                  <select id="voice-model-select" class="studio-select"></select>
+                </div>
+                <div>
+                  <label class="block text-[12px] font-semibold mb-1">Pitch Extraction (F0)</label>
+                  <select id="voice-f0-method" class="studio-select">
+                    <option value="rmvpe" selected>rmvpe (cleanest)</option>
+                    <option value="crepe">crepe</option>
+                    <option value="pm">pm (fastest)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 items-end">
+                <div>
+                  <label class="block text-[12px] font-semibold mb-1">Upload Voice File</label>
+                  <input type="file" id="voice-input-file" accept=".wav,.mp3,.m4a,.ogg,.mp4" class="studio-input">
+                </div>
+                <div class="flex gap-2">
+                  <button type="button" id="btn-mic-record" class="btn-secondary w-full">
+                    <span class="material-symbols-outlined text-[18px]" id="mic-icon">mic</span>
+                    <span id="mic-label">Record Mic</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                <div>
+                  <label class="block text-[11px] font-semibold">Pitch: <span id="val-pitch" class="font-mono-num">+9</span></label>
+                  <input type="range" id="voice-pitch" min="-12" max="16" value="9" step="1">
+                </div>
+                <div>
+                  <label class="block text-[11px] font-semibold">Index: <span id="val-index" class="font-mono-num">0.65</span></label>
+                  <input type="range" id="voice-index-rate" min="0" max="1" value="0.65" step="0.05">
+                </div>
+                <div>
+                  <label class="block text-[11px] font-semibold">RMS Mix: <span id="val-rms" class="font-mono-num">0.25</span></label>
+                  <input type="range" id="voice-rms" min="0" max="1" value="0.25" step="0.05">
+                </div>
+                <div>
+                  <label class="block text-[11px] font-semibold">Protect: <span id="val-protect" class="font-mono-num">0.33</span></label>
+                  <input type="range" id="voice-protect" min="0" max="0.5" value="0.33" step="0.05">
+                </div>
+              </div>
+
+              <label class="inline-flex items-center gap-2 text-[13px] cursor-pointer">
+                <input type="checkbox" id="voice-trim-first" class="rounded text-amber-500">
+                <span>Trim silence before converting</span>
+              </label>
+
+              <div class="flex flex-wrap gap-3">
+                <button type="button" id="btn-voice-convert" class="btn-primary">
+                  <span class="material-symbols-outlined text-[18px]">graphic_eq</span>
+                  <span>Convert Voice</span>
+                </button>
+                <button type="button" id="btn-voice-export" class="btn-secondary" disabled>
+                  <span class="material-symbols-outlined text-[18px]">download</span>
+                  <span>Export WAV</span>
+                </button>
+                <button type="button" id="btn-voice-send-editor" class="btn-secondary" disabled>
+                  <span class="material-symbols-outlined text-[18px]">send</span>
+                  <span>Use in Reel Editor</span>
+                </button>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                <div class="p-3 rounded-xl" style="background: var(--bg); border: 1px solid var(--outline-variant);">
+                  <div class="text-[11px] font-mono-num mb-1" style="color: var(--text-muted);">ORIGINAL VOICE</div>
+                  <audio id="voice-orig-player" controls class="w-full h-9"></audio>
+                </div>
+                <div class="p-3 rounded-xl" style="background: var(--bg); border: 1px solid var(--outline-variant);">
+                  <div class="text-[11px] font-mono-num mb-1" style="color: var(--gold-primary);">CONVERTED AI VOICE</div>
+                  <audio id="voice-conv-player" controls class="w-full h-9"></audio>
+                </div>
+              </div>
+              <div id="voice-status-msg" class="text-[12.5px]" style="color: var(--text-muted);"></div>
+            </div>
+
+            <!-- Import RVC Model -->
+            <div class="lg:col-span-5 studio-card space-y-3">
+              <h3 class="font-headline text-[20px] font-bold">Import RVC Voice Model</h3>
+              <p class="text-[12.5px]" style="color: var(--text-muted);">Add a licensed `.pth` model (and optional `.index` file) into `assets/voice_models/`.</p>
+              <input type="text" id="voice-imp-name" placeholder="Model Name (e.g. Devi Calm Hindi)" class="studio-input">
+              <div>
+                <label class="block text-[11.5px] font-semibold mb-1">.pth Model File</label>
+                <input type="file" id="voice-imp-pth" accept=".pth" class="studio-input">
+              </div>
+              <div>
+                <label class="block text-[11.5px] font-semibold mb-1">.index File (optional)</label>
+                <input type="file" id="voice-imp-index" accept=".index" class="studio-input">
+              </div>
+              <input type="text" id="voice-imp-license" placeholder="License / Source Note" class="studio-input">
+              <button type="button" id="btn-voice-import" class="btn-secondary w-full">
+                <span class="material-symbols-outlined text-[18px]">upload_file</span>
+                <span>Import Model</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Spiritual Voice TTS -->
+          <div class="studio-card space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h2 class="font-headline text-[22px] font-bold">Spiritual Voice (Text-to-Speech)</h2>
+                <p class="text-[12.5px]" style="color: var(--text-muted);">Generate calm Hindi / Hinglish voiceovers using `edge-tts` presets.</p>
+              </div>
+              <span class="font-mono-num text-[11px] px-2.5 py-1 rounded-full" style="background: var(--surface-mid); color: var(--gold-primary);">EDGE-TTS</span>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+              <div class="lg:col-span-8">
+                <textarea id="tts-text" rows="3" class="studio-textarea" placeholder="मन की शांति भीतर से आती है। गहरी सांस लें और वर्तमान क्षण को महसूस करें..."></textarea>
+              </div>
+              <div class="lg:col-span-4 space-y-3">
+                <select id="tts-preset" class="studio-select">
+                  <option value="devi" selected>Devi — hi-IN-SwaraNeural (-15%, -8Hz)</option>
+                  <option value="sage">Sage — hi-IN-MadhurNeural (-18%, -12Hz)</option>
+                </select>
+                <button type="button" id="btn-tts-generate" class="btn-primary w-full">
+                  <span class="material-symbols-outlined text-[18px]">record_voice_over</span>
+                  <span>Generate Spiritual Voice</span>
+                </button>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-3">
+              <audio id="tts-player" controls class="h-10 flex-1 min-w-[240px]"></audio>
+              <a id="btn-tts-download" href="#" download="spiritual_voice.wav" class="btn-secondary pointer-events-none opacity-45">Download</a>
+              <button type="button" id="btn-tts-use" class="btn-secondary" disabled>Use in video</button>
+            </div>
+            <div id="tts-status-msg" class="text-[12.5px]" style="color: var(--text-muted);"></div>
+          </div>
+        </section>
+
+        <!-- 8. AI AVATAR STUDIO -->
+        <section id="view-avatar" class="view-section space-y-5">
+          <div class="studio-card space-y-4">
+            <div class="flex items-center justify-between">
+              <div>
+                <h2 class="font-headline text-[24px] font-bold">AI Avatar Studio</h2>
+                <p class="text-[12.5px]" style="color: var(--text-muted);">Select a local 2D avatar pack (including full-frame <strong>devi</strong>) or upload an external SadTalker/MuseTalk `.mp4`.</p>
+              </div>
+              <span class="font-mono-num text-[11px] px-2.5 py-1 rounded-full" style="background: var(--surface-mid); color: var(--gold-primary);">RHUBARB + REMOTION</span>
+            </div>
+            <div id="avatar-packs-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+            <div class="pt-4 border-t" style="border-color: var(--outline-variant);">
+              <label class="block text-[12px] font-semibold mb-1">External AI Avatar Video (Colab SadTalker / MuseTalk .mp4)</label>
+              <input type="file" id="render-avatar-video" accept=".mp4,.mov,.webm" class="studio-input max-w-md">
+            </div>
+          </div>
+        </section>
+
+        <!-- 9. VIDEO EDITOR -->
+        <section id="view-editor" class="view-section space-y-5">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+            <!-- Left: Input, Silence Trim & Real FFmpeg Edits -->
+            <div class="lg:col-span-5 studio-card space-y-4">
+              <h2 class="font-headline text-[20px] font-bold">1. Media Input &amp; AI Silence Trim</h2>
+
+              <label id="editor-dropzone" class="dropzone block">
+                <input type="file" id="editor-media-file" accept=".mp4,.mov,.mkv,.webm,.mp3,.wav,.m4a,.ogg" class="hidden">
+                <span class="material-symbols-outlined text-[30px] mb-1" style="color: var(--gold-primary);">cloud_upload</span>
+                <div class="font-semibold text-[13px]" id="editor-file-label">Drop voice note or video here, or click to browse</div>
+                <div class="text-[11px] mt-1" style="color: var(--text-muted);">Raw/ originals are never modified</div>
+              </label>
+
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-[11.5px] font-semibold mb-1">Whisper Model</label>
+                  <select id="prep-whisper-model" class="studio-select">
+                    <option value="tiny">tiny</option>
+                    <option value="base">base</option>
+                    <option value="small" selected>small (recommended)</option>
+                    <option value="medium">medium</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-[11.5px] font-semibold mb-1">Language</label>
+                  <select id="prep-language" class="studio-select">
+                    <option value="auto" selected>Auto Detect</option>
+                    <option value="hi">Hindi (hi)</option>
+                    <option value="en">English (en)</option>
+                  </select>
+                </div>
+              </div>
+
+              <select id="prep-caption-script" class="studio-select">
+                <option value="roman_hinglish" selected>Roman Hinglish (English letters + English)</option>
+                <option value="devanagari_hinglish">Devanagari Hinglish (देवनागरी + English)</option>
+                <option value="original">Original Whisper Output</option>
+              </select>
+
+              <div class="p-3 rounded-xl space-y-2" style="background: var(--surface-mid); border: 1px solid var(--outline-variant);">
+                <label class="flex items-center justify-between cursor-pointer text-[13px] font-semibold">
+                  <span>Auto-Trim Dead-Air Silences</span>
+                  <input type="checkbox" id="prep-do-trim" checked class="rounded text-amber-500">
+                </label>
+                <div class="grid grid-cols-3 gap-2">
+                  <input type="number" id="prep-noise-db" value="-35" step="1" class="studio-input !py-1 font-mono-num" title="Noise dB">
+                  <input type="number" id="prep-min-silence" value="0.45" step="0.05" class="studio-input !py-1 font-mono-num" title="Min gap">
+                  <input type="number" id="prep-padding" value="0.08" step="0.02" class="studio-input !py-1 font-mono-num" title="Padding">
+                </div>
+              </div>
+
+              <input type="text" id="prep-initial-prompt" placeholder="Optional keywords (e.g. Devi, Shanti, Divine AI)" class="studio-input">
+
+              <button type="button" id="btn-prepare" class="btn-primary w-full py-2.5">
+                <span class="material-symbols-outlined text-[18px]">auto_fix_high</span>
+                <span>Trim Silence &amp; Generate Subtitles</span>
+              </button>
+
+              <pre id="prep-logs" class="p-2.5 rounded-xl font-mono-num text-[11px] max-h-28 overflow-y-auto whitespace-pre-wrap" style="background: var(--bg); border: 1px solid var(--outline-variant); color: var(--text-muted);">Ready.</pre>
+            </div>
+
+            <!-- Center: 9:16 Stage -->
+            <div class="lg:col-span-4 studio-card flex flex-col items-center gap-3">
+              <div class="w-full flex items-center justify-between">
+                <span class="font-headline text-[18px] font-bold">9:16 Preview Stage</span>
+                <label class="inline-flex items-center gap-1.5 text-[12px] cursor-pointer">
+                  <input type="checkbox" id="toggle-safe-zone-overlay" checked class="rounded text-amber-500">
+                  <span>Safe Zones</span>
+                </label>
+              </div>
+              <div class="stage-916-wrap">
+                <video id="stage-video" class="w-full h-full object-cover hidden" playsinline></video>
+                <div id="stage-audio-placeholder" class="w-full h-full flex flex-col items-center justify-center p-5 text-center gap-3">
+                  <img src="/assets/avatars/devi/head_happy.png" alt="Devi Stage" class="w-32 h-44 rounded-2xl object-cover border" style="border-color: var(--outline);" onerror="this.src='/assets/avatars/aria_cyber/head_happy.png'">
+                  <div class="font-headline text-[16px] font-bold text-white" id="stage-hook-preview">DIVINE AI STUDIO</div>
+                  <div class="text-[11px] text-amber-200/70">Prepare media to preview timeline</div>
+                </div>
+                <div id="stage-caption-preview" class="absolute left-4 right-4 bottom-[20%] text-center pointer-events-none z-10 font-ui-title font-extrabold text-[17px] uppercase text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)]"></div>
+                <div id="stage-safe-zones" class="safe-zone-overlay">
+                  <div class="safe-zone-top flex items-end justify-center pb-1 text-[9px] font-mono-num text-amber-300">TOP 220px</div>
+                  <div class="safe-zone-right flex items-center justify-center text-[9px] font-mono-num text-red-300 [writing-mode:vertical-rl]">IG 140px</div>
+                  <div class="safe-zone-bottom flex items-start justify-center pt-1 text-[9px] font-mono-num text-amber-300">BOTTOM 340px</div>
+                </div>
+              </div>
+              <audio id="stage-audio" class="w-full hidden" controls></audio>
+              <div class="w-full flex items-center justify-between px-1">
+                <button type="button" id="stage-play-btn" class="btn-secondary !py-1.5 !px-3">
+                  <span class="material-symbols-outlined text-[18px]">play_arrow</span>
+                  <span>Play / Pause</span>
+                </button>
+                <span id="stage-timecode" class="font-mono-num text-[12.5px]" style="color: var(--gold-primary);">00:00.00 / 00:00.00</span>
+              </div>
+            </div>
+
+            <!-- Right: Real Clip Trim, Split & Color Adjustments -->
+            <div class="lg:col-span-3 studio-card space-y-3.5">
+              <h3 class="font-headline text-[18px] font-bold">Timeline Operations</h3>
+              <div>
+                <label class="block text-[11.5px] font-semibold mb-1">Visual Mode</label>
+                <select id="render-mode" class="studio-select">
+                  <option value="2D Anime Avatar (Local Lip-Sync)" selected>2D Anime Avatar (Local Lip-Sync)</option>
+                  <option value="B-Roll / Images Only">B-Roll / Images Only</option>
+                  <option value="Original Video (with cuts/zooms)">Original Video (with cuts/zooms)</option>
+                  <option value="AI Avatar Video (from Colab/MuseTalk/SadTalker)">AI Avatar Video (Colab .mp4)</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[11.5px] font-semibold mb-1">Hook Title</label>
+                <input type="text" id="render-hook-title" placeholder="Top overlay title..." class="studio-input">
+              </div>
+              <div class="p-2.5 rounded-xl space-y-2" style="background: var(--surface-mid); border: 1px solid var(--outline-variant);">
+                <div class="text-[11.5px] font-semibold">FFmpeg Clip Trim (sec)</div>
+                <div class="grid grid-cols-2 gap-2">
+                  <input type="number" id="ed-trim-start" value="0" min="0" step="0.1" class="studio-input !py-1 font-mono-num" placeholder="Start">
+                  <input type="number" id="ed-trim-end" value="5" min="0.5" step="0.1" class="studio-input !py-1 font-mono-num" placeholder="End">
+                </div>
+                <button type="button" id="btn-ed-trim" class="btn-secondary w-full !py-1.5 text-[12px]">Apply Trim</button>
+              </div>
+              <div class="p-2.5 rounded-xl space-y-2" style="background: var(--surface-mid); border: 1px solid var(--outline-variant);">
+                <div class="text-[11.5px] font-semibold">Color Adjustments</div>
+                <div class="grid grid-cols-3 gap-1.5 text-[10px]">
+                  <div>Bright <input type="number" id="ed-bright" value="0.0" step="0.05" min="-0.5" max="0.5" class="studio-input !py-1 font-mono-num"></div>
+                  <div>Contrast <input type="number" id="ed-contrast" value="1.0" step="0.05" min="0.5" max="1.8" class="studio-input !py-1 font-mono-num"></div>
+                  <div>Sat <input type="number" id="ed-sat" value="1.0" step="0.05" min="0.0" max="2.0" class="studio-input !py-1 font-mono-num"></div>
+                </div>
+                <button type="button" id="btn-ed-adjust" class="btn-secondary w-full !py-1.5 text-[12px]">Apply Color</button>
+              </div>
+              <select id="render-bg-mode" class="studio-select">
+                <option value="crop" selected>Framing: Center Crop</option>
+                <option value="blur">Framing: Blurred BG</option>
+                <option value="fit">Framing: Fit</option>
+              </select>
+              <button type="button" class="btn-primary w-full" data-goto="export">Send to Render &rarr;</button>
+            </div>
+          </div>
+
+          <!-- Multi-Track Timeline -->
+          <div class="studio-card space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="font-headline text-[16px] font-bold">Multi-Track Timeline</span>
+              <span id="timeline-duration-badge" class="font-mono-num text-[12px]" style="color: var(--gold-primary);">0.00s · 30 FPS</span>
+            </div>
+            <div class="timeline-track">
+              <span class="font-mono-num text-[11px] font-semibold" style="color: var(--gold-primary);">V1 · VIDEO/B-ROLL</span>
+              <div id="tl-v1" class="timeline-clip" style="background: rgba(244,197,66,0.22); border: 1px solid rgba(244,197,66,0.5);">Waiting for media...</div>
+            </div>
+            <div class="timeline-track">
+              <span class="font-mono-num text-[11px] font-semibold" style="color: var(--gold-bright);">V2 · CHARACTER</span>
+              <div id="tl-v2" class="timeline-clip" style="background: rgba(233,169,40,0.18); border: 1px solid rgba(233,169,40,0.45);">Devi · Lip-Sync Ready</div>
+            </div>
+            <div class="timeline-track">
+              <span class="font-mono-num text-[11px] font-semibold">T1 · CAPTIONS</span>
+              <div id="tl-t1" class="timeline-clip" style="background: rgba(255,255,255,0.08); border: 1px solid var(--outline-variant);">No subtitles generated yet</div>
+            </div>
+            <div class="timeline-track">
+              <span class="font-mono-num text-[11px] font-semibold" style="color: var(--success);">A1 · VOICE + BGM</span>
+              <div id="tl-a1" class="timeline-clip" style="background: rgba(52,211,153,0.16); border: 1px solid rgba(52,211,153,0.45);">48 kHz · Auto-Ducking Ready</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 10. CAPTIONS & SUBTITLES -->
+        <section id="view-transcription" class="view-section space-y-5">
+          <div class="studio-card space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h2 class="font-headline text-[24px] font-bold">Captions &amp; Hinglish Subtitle Editor</h2>
+                <p class="text-[12.5px]" style="color: var(--text-muted);">Edit timestamped lines (`0.12-0.48: word`) or paste plain text.</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <select id="subs-script-select" class="studio-select !w-auto">
+                  <option value="roman_hinglish">Roman Hinglish</option>
+                  <option value="devanagari_hinglish">Devanagari Hinglish</option>
+                  <option value="original">Original Whisper</option>
+                </select>
+                <button type="button" id="btn-switch-script" class="btn-secondary">Switch Script</button>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+              <div class="lg:col-span-8">
+                <textarea id="subs-editor" rows="15" class="studio-textarea" placeholder="Run 'Trim Silence & Generate Subtitles' first, or type captions here..."></textarea>
+              </div>
+              <div class="lg:col-span-4 space-y-3">
+                <div class="p-4 rounded-xl space-y-2" style="background: var(--surface-mid); border: 1px solid var(--outline-variant);">
+                  <div class="font-ui-title font-bold text-[14px]">Transcript Stats</div>
+                  <div class="flex justify-between text-[13px]"><span style="color: var(--text-muted);">Words</span><span id="subs-word-count" class="font-mono-num">0</span></div>
+                  <div class="flex justify-between text-[13px]"><span style="color: var(--text-muted);">Estimated</span><span id="subs-est-count" class="font-mono-num">0</span></div>
+                </div>
+                <div id="subs-status-note" class="text-[12.5px] p-3 rounded-xl" style="background: var(--bg); border: 1px solid var(--outline-variant); color: var(--text-muted);">Tip: Words marked [est] were interpolated.</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 11. ASSETS LIBRARY & AUDIO MIXER -->
+        <section id="view-broll" class="view-section space-y-5">
+          <div class="studio-card space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h2 class="font-headline text-[24px] font-bold">Assets Library &amp; Audio Mixer</h2>
+                <p class="text-[12.5px]" style="color: var(--text-muted);">Manage B-roll clips, transitions, background music, and sidechain auto-ducking.</p>
+              </div>
+              <label class="btn-primary cursor-pointer">
+                <input type="file" id="render-broll-files" multiple accept=".mp4,.mov,.mkv,.webm,.png,.jpg,.jpeg,.webp" class="hidden">
+                <span>Upload B-Roll Clips</span>
+              </label>
+            </div>
+            <div id="broll-selected-list" class="text-[12px] font-mono-num" style="color: var(--gold-primary);">No custom B-roll selected.</div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div>
+                <label class="block text-[12px] font-semibold mb-1">Transition</label>
+                <select id="broll-transition" class="studio-select"></select>
+              </div>
+              <div>
+                <label class="block text-[12px] font-semibold mb-1">Shot Duration (s)</label>
+                <input type="number" id="broll-shot-duration" value="3.0" min="1" max="15" step="0.5" class="studio-input font-mono-num">
+              </div>
+              <div class="flex items-end pb-2">
+                <label class="inline-flex items-center gap-2 text-[13px] font-semibold cursor-pointer">
+                  <input type="checkbox" id="broll-cinematic-zoom" checked class="rounded text-amber-500">
+                  <span>Cinematic Ken Burns Zoom</span>
+                </label>
+              </div>
+            </div>
+            <div id="broll-library-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
+          </div>
+
+          <div class="studio-card space-y-4">
+            <div class="flex items-center justify-between">
+              <h3 class="font-headline text-[20px] font-bold">Audio Mixer &amp; Auto-Ducking</h3>
+              <label class="inline-flex items-center gap-2 text-[13px] font-semibold cursor-pointer">
+                <input type="checkbox" id="mix-keep-voice-raw" checked class="rounded text-amber-500">
+                <span>Keep Original Voice Unchanged</span>
+              </label>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="p-3.5 rounded-xl space-y-2.5" style="background: var(--surface-mid); border: 1px solid var(--outline-variant);">
+                <div class="font-ui-title font-bold text-[13.5px]">Background Music (BGM)</div>
+                <input type="file" id="mix-music-file" accept=".mp3,.wav,.m4a,.ogg" class="studio-input">
+                <label class="block text-[12px]">BGM Volume: <span id="val-bgm-vol" class="font-mono-num">0.18</span></label>
+                <input type="range" id="mix-music-volume" min="0" max="1" value="0.18" step="0.02">
+                <div class="grid grid-cols-2 gap-2">
+                  <input type="number" id="mix-fade-in" value="0.4" step="0.1" class="studio-input font-mono-num" title="Fade In">
+                  <input type="number" id="mix-fade-out" value="0.8" step="0.1" class="studio-input font-mono-num" title="Fade Out">
+                </div>
+              </div>
+              <div class="p-3.5 rounded-xl space-y-2.5" style="background: var(--surface-mid); border: 1px solid var(--outline-variant);">
+                <div class="font-ui-title font-bold text-[13.5px]">Ducking &amp; Transition SFX</div>
+                <label class="inline-flex items-center gap-2 text-[13px] cursor-pointer">
+                  <input type="checkbox" id="mix-enable-ducking" checked class="rounded text-amber-500">
+                  <span>Enable Sidechain Auto-Ducking</span>
+                </label>
+                <label class="block text-[12px]">Ducking Intensity: <span id="val-duck" class="font-mono-num">0.55</span></label>
+                <input type="range" id="mix-ducking-intensity" min="0.1" max="0.95" value="0.55" step="0.05">
+                <input type="file" id="mix-sfx-file" accept=".wav,.mp3,.ogg" class="studio-input">
+                <input type="hidden" id="mix-sfx-volume" value="0.65">
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-3">
+              <button type="button" id="btn-audio-preview" class="btn-primary">Preview Audio Mix</button>
+              <audio id="mix-preview-player" controls class="h-10 flex-1 min-w-[240px]"></audio>
+            </div>
+            <div id="mix-status-msg" class="text-[12.5px]" style="color: var(--text-muted);"></div>
+          </div>
+        </section>
+
+        <!-- 12. RENDER QUEUE -->
+        <section id="view-queue" class="view-section space-y-5">
+          <div class="studio-card space-y-4">
+            <div class="flex items-center justify-between">
+              <div>
+                <h2 class="font-headline text-[24px] font-bold">Render Queue</h2>
+                <p class="text-[12.5px]" style="color: var(--text-muted);">Live background FFmpeg &amp; Remotion jobs with real progress, logs, and safe cancellation.</p>
+              </div>
+              <button type="button" id="btn-refresh-queue" class="btn-secondary">Refresh Queue</button>
+            </div>
+            <div id="render-queue-list" class="space-y-3">
+              <p class="text-[13px]" style="color: var(--text-muted);">No render jobs yet.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 13. EXPORT HISTORY & RENDER LAUNCHER -->
+        <section id="view-export" class="view-section space-y-5">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <div class="lg:col-span-7 studio-card space-y-4">
+              <h2 class="font-headline text-[24px] font-bold">Render &amp; Export Studio</h2>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-[12px] font-semibold mb-1">Format Preset</label>
+                  <select id="export-format" class="studio-select">
+                    <option value="instagram_reels" selected>Instagram Reels (1080×1920 · 30 FPS)</option>
+                    <option value="youtube_shorts">YouTube Shorts (1080×1920 · 30 FPS)</option>
+                    <option value="youtube_landscape">YouTube Landscape (1920×1080 · 30 FPS)</option>
+                    <option value="square">Square (1080×1080 · 30 FPS)</option>
+                    <option value="custom">Custom Resolution &amp; FPS</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-[12px] font-semibold mb-1">Render Engine</label>
+                  <select id="export-engine" class="studio-select">
+                    <option value="Remotion Studio (React + Avatar)" selected>Remotion Studio (React + Avatar)</option>
+                    <option value="FFmpeg NVENC">FFmpeg (GPU NVENC / libx264)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div id="custom-res-row" class="hidden grid grid-cols-3 gap-3 p-3 rounded-xl" style="background: var(--surface-mid); border: 1px solid var(--outline-variant);">
+                <div><label class="block text-[11px]">Width</label><input type="number" id="custom-width" value="1080" class="studio-input font-mono-num"></div>
+                <div><label class="block text-[11px]">Height</label><input type="number" id="custom-height" value="1920" class="studio-input font-mono-num"></div>
+                <div><label class="block text-[11px]">FPS</label><input type="number" id="custom-fps" value="30" class="studio-input font-mono-num"></div>
+              </div>
+
+              <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                <div><label class="block text-[11.5px] font-semibold mb-1">FFmpeg Preset</label><select id="export-preset" class="studio-select"></select></div>
+                <div><label class="block text-[11.5px] font-semibold mb-1">Caption Font</label><select id="cap-font" class="studio-select"></select></div>
+                <div><label class="block text-[11.5px] font-semibold mb-1">Font Size</label><input type="number" id="cap-size" value="74" class="studio-input font-mono-num"></div>
+              </div>
+
+              <div class="grid grid-cols-4 gap-3">
+                <div><label class="block text-[11px]">Words/Chunk</label><input type="number" id="cap-words" value="3" min="1" max="6" class="studio-input font-mono-num"></div>
+                <div><label class="block text-[11px]">Anim</label><select id="cap-anim" class="studio-select"><option value="pop" selected>Pop</option><option value="bounce">Bounce</option><option value="highlight">Highlight</option><option value="fade">Fade</option></select></div>
+                <div><label class="block text-[11px]">Highlight</label><input type="color" id="cap-accent" value="#F4C542" class="studio-input !p-1 h-9"></div>
+                <div><label class="block text-[11px]">Text</label><input type="color" id="cap-text-color" value="#FFFFFF" class="studio-input !p-1 h-9"></div>
+              </div>
+
+              <div class="flex flex-wrap gap-4 text-[13px]">
+                <label class="inline-flex items-center gap-2 cursor-pointer"><input type="checkbox" id="cap-uppercase" checked class="rounded text-amber-500"><span>Uppercase</span></label>
+                <label class="inline-flex items-center gap-2 cursor-pointer"><input type="checkbox" id="cap-progress" checked class="rounded text-amber-500"><span>Progress Bar</span></label>
+                <label class="inline-flex items-center gap-2 cursor-pointer"><input type="checkbox" id="cap-safe-zones" class="rounded text-amber-500"><span>Safe Zone Guides</span></label>
+              </div>
+
+              <div>
+                <label class="block text-[12px] font-semibold mb-1">Output Filename Stem</label>
+                <input type="text" id="export-filename" value="divine_studio_reel" class="studio-input font-mono-num">
+              </div>
+
+              <button type="button" id="btn-render-final" class="btn-primary w-full py-3 text-[14px]">
+                <span class="material-symbols-outlined text-[20px]">rocket_launch</span>
+                <span>Queue &amp; Render Video</span>
+              </button>
+              <div id="render-logs" class="p-3 rounded-xl font-mono-num text-[11.5px] whitespace-pre-wrap" style="background: var(--bg); border: 1px solid var(--outline-variant); color: var(--text-muted);">Ready to queue render job.</div>
+            </div>
+
+            <div class="lg:col-span-5 studio-card space-y-4">
+              <h3 class="font-headline text-[20px] font-bold">Export History</h3>
+              <video id="export-preview-video" controls class="w-full max-h-[340px] rounded-xl bg-black hidden"></video>
+              <div id="export-gallery-list" class="space-y-2.5 max-h-[420px] overflow-y-auto"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 14. SETTINGS & SYSTEM STATUS -->
+        <section id="view-settings" class="view-section space-y-5">
+          <div class="studio-card space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h2 class="font-headline text-[24px] font-bold">Settings &amp; System Diagnostics</h2>
+                <p class="text-[12.5px]" style="color: var(--text-muted);">All AI models and FFmpeg pipelines run locally on your machine.</p>
+              </div>
+              <div class="flex gap-2">
+                <button type="button" id="btn-show-landing" class="btn-secondary">Show Devi Welcome Page</button>
+                <button type="button" id="btn-refresh-health" class="btn-secondary">Re-check System</button>
+              </div>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse text-[13px]">
+                <thead>
+                  <tr class="border-b" style="border-color: var(--outline-variant); color: var(--text-muted);">
+                    <th class="py-2 pr-4">Component</th>
+                    <th class="py-2 pr-4">Status</th>
+                    <th class="py-2">Details</th>
+                  </tr>
+                </thead>
+                <tbody id="health-table-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Create / Rename Project Modal -->
+  <div id="project-modal" class="studio-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="project-modal-title">
+    <div class="studio-modal space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 id="project-modal-title" class="font-headline text-[22px] font-bold">Create New Project</h3>
+        <button type="button" id="project-modal-close" class="btn-secondary !p-1.5"><span class="material-symbols-outlined text-[18px]">close</span></button>
+      </div>
+      <div>
+        <label class="block text-[12px] font-semibold mb-1">Project Name</label>
+        <input type="text" id="modal-project-name" placeholder="e.g. Morning Gita Wisdom Reel" class="studio-input">
+      </div>
+      <div class="grid grid-cols-2 gap-3">
+        <div>
+          <label class="block text-[12px] font-semibold mb-1">Category</label>
+          <select id="modal-project-category" class="studio-select">
+            <option value="Spiritual & Devotional">Spiritual &amp; Devotional</option>
+            <option value="Instagram Reels">Instagram Reels</option>
+            <option value="YouTube Shorts">YouTube Shorts</option>
+            <option value="Educational">Educational</option>
+            <option value="Storytelling">Storytelling</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-[12px] font-semibold mb-1">Format Preset</label>
+          <select id="modal-project-format" class="studio-select">
+            <option value="instagram_reels">9:16 Reels (1080×1920)</option>
+            <option value="youtube_landscape">16:9 Landscape</option>
+            <option value="square">1:1 Square</option>
+          </select>
+        </div>
+      </div>
+      <div class="flex justify-end gap-2 pt-2">
+        <button type="button" id="project-modal-cancel" class="btn-secondary">Cancel</button>
+        <button type="button" id="project-modal-submit" class="btn-primary">Create Project</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+  <script src="/static/studio.js"></script>
+</body>
+</html>

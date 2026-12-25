@@ -1,0 +1,14 @@
+.git
+.venv
+.venv_rvc
+_backup_phase0
+node_modules
+remotion/node_modules
+work
+Export
+Raw
+tools/rhubarb
+assets/voice_models
+.env
+*.log
+__pycache__

@@ -1,0 +1,45 @@
+# Python environments & caches
+.venv/
+.venv_rvc/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Node & Remotion build artifacts
+node_modules/
+remotion/node_modules/
+remotion/out/
+remotion/public/_job/
+
+# Local backups & working/generated media
+_backup_phase0/
+Raw/*
+!Raw/.gitkeep
+Export/*
+!Export/.gitkeep
+work/*
+!work/.gitkeep
+
+# External binaries & large AI voice models
+tools/rhubarb/
+assets/voice_models/*
+!assets/voice_models/.gitkeep
+*.pth
+*.index
+*.ckpt
+*.safetensors
+*.onnx
+*.bin
+
+# Secrets & environment files (never commit!)
+.env
+.env.local
+.env.*.local
+
+# OS / editor clutter & logs
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+*.bak

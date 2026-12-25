@@ -1,0 +1,49 @@
+{
+  "default": "reel_h264",
+  "presets": {
+    "reel_h264": {
+      "description": "Balanced H.264 1080x1920 for Instagram Reels, TikTok, and YouTube Shorts",
+      "video_codec": "libx264",
+      "preset": "medium",
+      "crf": 18,
+      "pixel_format": "yuv420p",
+      "audio_codec": "aac",
+      "audio_bitrate": "192k",
+      "audio_rate": 48000,
+      "extra_args": ["-movflags", "+faststart", "-profile:v", "high", "-level", "4.2"]
+    },
+    "reel_nvenc": {
+      "description": "Fast GPU-accelerated H.264 encode using NVIDIA NVENC (GTX 1650+)",
+      "video_codec": "h264_nvenc",
+      "preset": "p5",
+      "cq": 20,
+      "pixel_format": "yuv420p",
+      "audio_codec": "aac",
+      "audio_bitrate": "192k",
+      "audio_rate": 48000,
+      "extra_args": ["-movflags", "+faststart", "-rc", "vbr"]
+    },
+    "draft": {
+      "description": "Quick low-size preview render for checking cuts and captions",
+      "video_codec": "libx264",
+      "preset": "veryfast",
+      "crf": 26,
+      "pixel_format": "yuv420p",
+      "audio_codec": "aac",
+      "audio_bitrate": "128k",
+      "audio_rate": 48000,
+      "extra_args": ["-movflags", "+faststart"]
+    },
+    "master": {
+      "description": "High-bitrate archive master before platform upload",
+      "video_codec": "libx264",
+      "preset": "slow",
+      "crf": 15,
+      "pixel_format": "yuv420p",
+      "audio_codec": "aac",
+      "audio_bitrate": "256k",
+      "audio_rate": 48000,
+      "extra_args": ["-movflags", "+faststart", "-profile:v", "high", "-level", "4.2"]
+    }
+  }
+}

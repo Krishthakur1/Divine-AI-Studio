@@ -1,0 +1,46 @@
+{
+  "name": "Default Vertical Reel",
+  "canvas": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "aspect_ratio": "9:16",
+    "background_mode": "crop",
+    "blur_strength": 24
+  },
+  "safe_zones": {
+    "top_px": 220,
+    "bottom_px": 340,
+    "left_px": 60,
+    "right_px": 140
+  },
+  "captions": {
+    "enabled": true,
+    "font_family": "Arial Black",
+    "font_size": 74,
+    "uppercase": true,
+    "words_per_chunk": 3,
+    "primary_color": "#FFFFFF",
+    "highlight_color": "#FFD400",
+    "outline_color": "#000000",
+    "outline_width": 6,
+    "shadow_depth": 3,
+    "margin_bottom": 380,
+    "alignment": "bottom-center",
+    "pop_scale": 1.08
+  },
+  "audio": {
+    "target_lufs": -14.0,
+    "true_peak_db": -1.5,
+    "loudness_range": 11.0,
+    "sample_rate": 48000,
+    "bitrate": "192k"
+  },
+  "silence_trim": {
+    "noise_threshold_db": -35,
+    "min_silence_duration": 0.45,
+    "padding_seconds": 0.08
+  },
+  "color_lut": null,
+  "watermark": null
+}
